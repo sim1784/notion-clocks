@@ -21,6 +21,14 @@ pin it explicitly:
 
     https://sim1784.github.io/notion-clocks/?theme=dark
     https://sim1784.github.io/notion-clocks/?theme=light
+    https://sim1784.github.io/notion-clocks/?theme=transparent
+
+The page paints its own background — `#ffffff` light, `#191919` dark — matching
+Notion's page colours exactly, so the embed reads as part of the page rather
+than as a panel sitting on it. An earlier version left the background
+transparent and inherited whatever Notion painted behind the iframe, which is
+not reliably the theme colour. Use `?theme=transparent` to restore that
+behaviour if you are embedding somewhere with a different background.
 
 Only the labels, dates and the light face's rim change. The clock faces
 themselves are white or black according to the *time of day* in that city, not

@@ -7,12 +7,13 @@
 <script>
   // ?theme=dark | ?theme=light pins the palette; omit it to follow the OS setting.
   (function () {
-    var m = /[?&]theme=(dark|light)/.exec(location.search);
+    var m = /[?&]theme=(dark|light|transparent)/.exec(location.search);
     if (m) document.documentElement.setAttribute("data-theme", m[1]);
   })();
 </script>
 <style>
   :root {
+    --bg: #ffffff;          /* Notion light page background */
     --label: #9b9a97;
     --ink: #37352f;
     --yellow: #f2b01e;
@@ -28,13 +29,14 @@
   }
   /* dark tokens, applied by system preference unless explicitly pinned to light */
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --label: #86867f; --ink: #e9e9e7; --d-rim: rgba(0,0,0,0.34); }
+    :root:not([data-theme="light"]) { --bg: #191919; --label: #86867f; --ink: #e9e9e7; --d-rim: rgba(0,0,0,0.34); }
   }
   /* explicit override via ?theme=dark / ?theme=light */
-  :root[data-theme="dark"] { --label: #86867f; --ink: #e9e9e7; --d-rim: rgba(0,0,0,0.34); }
-  :root[data-theme="light"] { --label: #9b9a97; --ink: #37352f; --d-rim: rgba(0,0,0,0.16); }
+  :root[data-theme="dark"] { --bg: #191919; --label: #86867f; --ink: #e9e9e7; --d-rim: rgba(0,0,0,0.34); }
+  :root[data-theme="transparent"] { --bg: transparent; }
+  :root[data-theme="light"] { --bg: #ffffff; --label: #9b9a97; --ink: #37352f; --d-rim: rgba(0,0,0,0.16); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: transparent; }
+  html, body { background: var(--bg); }
   body {
     font-family: ui-sans-serif, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
     color: var(--ink);
